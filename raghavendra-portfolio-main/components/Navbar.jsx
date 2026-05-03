@@ -10,6 +10,10 @@ const COLORS = [
     'bg-blue-500 text-white',
     'bg-teal-500 text-black',
     'bg-indigo-500 text-white',
+    'bg-emerald-500 text-white',
+    'bg-purple-500 text-white',
+    'bg-rose-500 text-white',
+    'bg-orange-500 text-black',
 ];
 
 const MENU_LINKS = [
@@ -22,12 +26,28 @@ const MENU_LINKS = [
         url: '/#about-me',
     },
     {
+        name: 'Skills',
+        url: '/#my-stack',
+    },
+    {
+        name: 'Education',
+        url: '/#education',
+    },
+    {
+        name: 'Certifications',
+        url: '/#certifications',
+    },
+    {
         name: 'Experience',
         url: '/#my-experience',
     },
     {
         name: 'Projects',
         url: '/#selected-projects',
+    },
+    {
+        name: 'Contact',
+        url: '/#contact',
     },
 ];
 
@@ -37,10 +57,10 @@ const Navbar = () => {
 
     return (
         <>
-            <div className="sticky top-0 z-[4]">
+            <div className="sticky top-0 z-[60]">
                 <button
                     className={cn(
-                        'group size-12 absolute top-5 right-5 md:right-10 z-[2]',
+                        'group size-12 absolute top-5 right-5 md:right-10 z-[60]',
                     )}
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
@@ -67,7 +87,7 @@ const Navbar = () => {
 
             <div
                 className={cn(
-                    'overlay fixed inset-0 z-[2] bg-black/70 transition-all duration-150',
+                    'overlay fixed inset-0 z-[40] bg-black/70 transition-all duration-150',
                     {
                         'opacity-0 invisible pointer-events-none': !isMenuOpen,
                     },
@@ -77,7 +97,7 @@ const Navbar = () => {
 
             <div
                 className={cn(
-                    'fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-3rem)] transform translate-x-full transition-transform duration-700 z-[3] overflow-hidden gap-y-14',
+                    'fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-3rem)] transform translate-x-full transition-transform duration-700 z-[50] overflow-hidden gap-y-14',
                     'flex flex-col lg:justify-center py-10',
                     { 'translate-x-0': isMenuOpen },
                 )}

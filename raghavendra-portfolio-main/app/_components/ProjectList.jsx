@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
+import { FolderGit2 } from 'lucide-react';
 import Image from 'next/image';
 import React, { useRef, useState } from 'react';
 import Project from './Project';
@@ -108,7 +109,10 @@ const ProjectList = () => {
     return (
         <section className="pb-section" id="selected-projects">
             <div className="container">
-                <SectionTitle title="SELECTED PROJECTS" />
+                <SectionTitle 
+                    title="SELECTED PROJECTS" 
+                    icon={<FolderGit2 size={28} className="text-primary" strokeWidth={1.5} />}
+                />
 
                 <div className="group/projects relative" ref={containerRef}>
                     {selectedProject !== null && (

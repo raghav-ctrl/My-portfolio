@@ -32,6 +32,10 @@
         --chart-3: 30 80% 55%;
         --chart-4: 280 65% 60%;
         --chart-5: 340 75% 55%;
+
+        /* Hero section palette */
+        --hero-bg: 350 45% 78%;
+        --hero-text: 350 60% 45%;
     }
 }
 
@@ -60,5 +64,201 @@
 
     .markdown-text ul {
         @apply pl-5 mt-2 list-disc;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO SECTION — hsmkrt1996.com Style
+       ═══════════════════════════════════════════════════ */
+
+    .hero-bg {
+        background: hsl(var(--hero-bg));
+        position: relative;
+    }
+
+    .hero-bg::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse at 20% 50%, hsla(350, 50%, 70%, 0.4) 0%, transparent 60%),
+            radial-gradient(ellipse at 80% 30%, hsla(18, 70%, 70%, 0.3) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Giant background text */
+    .hero-title-text {
+        font-family: var(--font-anton);
+        font-size: clamp(4rem, 18vw, 16rem);
+        line-height: 0.88;
+        letter-spacing: -0.02em;
+        color: hsl(var(--hero-text));
+        font-weight: 400;
+        text-transform: uppercase;
+        user-select: none;
+    }
+
+    /* ── White floating cards ── */
+    .hero-card-white {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 28px 24px;
+        width: 260px;
+        height: 380px;
+        box-shadow:
+            0 25px 60px rgba(0, 0, 0, 0.12),
+            0 8px 20px rgba(0, 0, 0, 0.06);
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-card-white::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.03) 50%);
+        border-radius: 0 20px 0 0;
+    }
+
+    .hero-card-white:hover {
+        transform: translateY(-6px) !important;
+        box-shadow:
+            0 35px 80px rgba(0, 0, 0, 0.18),
+            0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-card-mobile {
+        width: auto;
+        height: auto;
+        min-height: 140px;
+        padding: 16px 14px;
+    }
+
+    /* Card inner elements */
+    .hero-card-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        margin-bottom: 20px;
+    }
+
+    .hero-card-label {
+        font-family: var(--font-roboto-flex);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+    }
+
+    .hero-card-sublabel {
+        font-family: var(--font-roboto-flex);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+    }
+
+    .hero-card-links {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .hero-card-link-item {
+        font-family: var(--font-roboto-flex);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        line-height: 1.6;
+    }
+
+    a.hero-card-link-item:hover {
+        color: hsl(var(--primary));
+    }
+
+    .hero-card-monogram {
+        font-family: var(--font-anton);
+        font-size: 4.5rem;
+        line-height: 0.85;
+        letter-spacing: -0.02em;
+        color: #1a1a1a;
+    }
+
+    .hero-card-contact-label {
+        font-family: var(--font-roboto-flex);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #1a1a1a;
+        text-transform: uppercase;
+    }
+
+    .hero-card-action {
+        font-family: var(--font-roboto-flex);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        color: #888;
+        text-transform: uppercase;
+        text-align: right;
+    }
+
+    .hero-card-arrow {
+        font-size: 16px;
+        color: #1a1a1a;
+        display: block;
+        text-align: center;
+        margin-top: 4px;
+        animation: bounceArrow 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceArrow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(5px); }
+    }
+
+    /* Scroll line animation */
+    @keyframes scrollLine {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(200%); }
+    }
+
+    .animate-scroll-line {
+        animation: scrollLine 1.5s ease-in-out infinite;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       Legacy glassmorphism (kept for other components)
+       ═══════════════════════════════════════════════════ */
+    .hero-card-glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.08),
+            0 2px 8px rgba(0, 0, 0, 0.04),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-card-glass:hover {
+        border-left: 3px solid var(--card-accent, hsl(var(--primary)));
+        box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.12),
+            0 4px 12px rgba(0, 0, 0, 0.06);
     }
 }

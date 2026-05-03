@@ -1,6 +1,8 @@
 import AboutMe from './_components/AboutMe';
 import Banner from './_components/Banner';
 import Experiences from './_components/Experiences';
+import Education from './_components/Education';
+import Certifications from './_components/Certifications';
 import Skills from './_components/Skills';
 import ProjectList from './_components/ProjectList';
 
@@ -10,9 +12,10 @@ export default function Home() {
             <Banner />
             <AboutMe />
             <Skills />
+            <Education />
+            <Certifications />
             <Experiences />
             <ProjectList />
         </div>
     );
 }
-

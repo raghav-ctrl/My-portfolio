@@ -41,7 +41,7 @@ const Preloader = () => {
     );
 
     return (
-        <div className="fixed inset-0 z-[6] flex" ref={preloaderRef}>
+        <div className="fixed inset-0 z-[99] flex" ref={preloaderRef}>
             <div className="preloader-item h-full w-[10%] bg-black"></div>
             <div className="preloader-item h-full w-[10%] bg-black"></div>
             <div className="preloader-item h-full w-[10%] bg-black"></div>
@@ -53,11 +53,11 @@ const Preloader = () => {
             <div className="preloader-item h-full w-[10%] bg-black"></div>
             <div className="preloader-item h-full w-[10%] bg-black"></div>
 
-            {/* First line: RAGHAVENDRA (center) */}
-            <p className="name-text flex text-[20vw] lg:text-[200px] font-anton text-white text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none overflow-hidden">
-                {"RAGHAVENDRA".split('').map((char, index) => (
+            {/* Welcome Text (center) */}
+            <p className="name-text flex w-full justify-center whitespace-nowrap text-[6vw] lg:text-[70px] font-anton text-white text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none overflow-hidden">
+                {"WELCOME TO RAGHAVENDRA PORTFOLIO".split('').map((char, index) => (
                     <span key={`top-${index}`} className="inline-block translate-y-full">
-                        {char}
+                        {char === ' ' ? '\u00A0' : char}
                     </span>
                 ))}
             </p>

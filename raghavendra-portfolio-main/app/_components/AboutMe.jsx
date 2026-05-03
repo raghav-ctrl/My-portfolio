@@ -55,9 +55,9 @@ const AboutMe = () => {
         <section className="pb-section" id="about-me">
             <div className="container" ref={container}>
                 <h2 className="text-4xl md:text-6xl font-thin mb-20 slide-up-and-fade">
-                    I believe in creating innovative digital solutions that bridge
-                    the gap between technology and user experience, focusing on
-                    clean design and seamless functionality.
+                    A multi-disciplinary software engineer bringing a rare combination
+                    of technical development, cloud computing (AWS & IBM), and
+                    creative design expertise.
                 </h2>
 
                 <p className="pb-3 border-b text-muted-foreground slide-up-and-fade">
@@ -73,15 +73,11 @@ const AboutMe = () => {
                     <div className="md:col-span-7">
                         <div className="text-lg text-muted-foreground max-w-[450px]">
                             <p className="slide-up-and-fade">
-                                I&apos;m a recent graduate in Electronics and Computer Engineering
-                                from Vignan Institute of Information Technology, Visakhapatnam.
-                                Passionate about frontend development, UI design, and AWS cloud services.
+                                I am an Electronics and Computer Engineering (ECM) graduate
+                                with a consistent track record of delivering measurable results across technology, finance, and creative domains. My journey encompasses building production-grade frontend solutions while delivering sophisticated, Scopus-indexed technical research.
                             </p>
-                            <p className="mt-3 slide-up-and-fade">
-                                With hands-on experience in AWS RESTART program, IBM AI & Cloud internships,
-                                and frontend development, I bring a unique blend of technical skills and
-                                creative problem-solving to every project. I&apos;m eager to contribute
-                                to innovative solutions in the tech industry.
+                            <p className="mt-4 slide-up-and-fade">
+                                Having completed 5 intensive internships and earned an extensive suite of verified industry certifications across cloud, AI, cybersecurity, and data engineering, I rely on a robust foundation in modern architecture. I am a self-driven communicator and a natural leader eager to build scalable and innovative digital ecosystems.
                             </p>
                         </div>
                     </div>

@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
 import Image from 'next/image';
 import React, { useRef } from 'react';
+import { Code } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -60,7 +61,10 @@ const Skills = () => {
     return (
         <section id="my-stack" ref={containerRef}>
             <div className="container">
-                <SectionTitle title="My Stack" />
+                <SectionTitle 
+                    title="My Stack" 
+                    icon={<Code size={28} className="text-primary" strokeWidth={1.5} />} 
+                />
 
                 <div className="space-y-20">
                     {Object.entries(MY_STACK).map(([key, value]) => (

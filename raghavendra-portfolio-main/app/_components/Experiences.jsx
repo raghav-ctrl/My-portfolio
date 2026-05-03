@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
 import { useRef } from 'react';
+import { Briefcase } from 'lucide-react';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -54,7 +55,10 @@ const Experiences = () => {
     return (
         <section className="py-section" id="my-experience">
             <div className="container" ref={containerRef}>
-                <SectionTitle title="My Experience" />
+                <SectionTitle 
+                    title="My Experience" 
+                    icon={<Briefcase size={28} className="text-primary" strokeWidth={1.5} />}
+                />
 
                 <div className="grid gap-14">
                     {MY_EXPERIENCE.map((item) => (

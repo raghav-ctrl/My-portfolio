@@ -1,9 +1,7 @@
 export const GENERAL_INFO = {
     email: 'manivenu16@gmail.com',
-
     emailSubject: "Let's collaborate on a project",
-    emailBody: 'Hi Raghvendra Rahul, I have shared my GitHub link.',
-
+    emailBody: 'Hi Raghavendra Rahul, I have shared my GitHub link.',
     oldPortfolio: '',
     upworkProfile: '',
 };
@@ -14,73 +12,27 @@ export const SOCIAL_LINKS = [
 ];
 
 export const MY_STACK = {
-    frontend: [
-        {
-            name: 'JavaScript',
-            icon: '/logo/js.png',
-        },
-        {
-            name: 'React',
-            icon: '/logo/react.png',
-        },
-        {
-            name: 'Next.js',
-            icon: '/logo/next.png',
-        },
-        {
-            name: 'Tailwind CSS',
-            icon: '/logo/tailwind.png',
-        },
-        {
-            name: 'Framer Motion',
-            icon: '/logo/framer-motion.png',
-        },
-        {
-            name: 'Bootstrap',
-            icon: '/logo/bootstrap.svg',
-        },
-    ],
-    backend: [
-        {
-            name: 'Node.js',
-            icon: '/logo/node.png',
-        },
-        {
-            name: 'NestJS',
-            icon: '/logo/nest.svg',
-        },
-        {
-            name: 'Express.js',
-            icon: '/logo/express.png',
-        },
+    cloud: [
+        { name: 'AWS Cloud', icon: '/logo/aws.png' },
     ],
     database: [
-        {
-            name: 'MySQL',
-            icon: '/logo/mysql.svg',
-        },
-        {
-            name: 'PostgreSQL',
-            icon: '/logo/postgreSQL.png',
-        },
-        {
-            name: 'MongoDB',
-            icon: '/logo/mongodb.svg',
-        },
+        { name: 'MySQL', icon: '/logo/mysql.svg' },
+        { name: 'MongoDB', icon: '/logo/mongodb.svg' },
+    ],
+    frontend: [
+        { name: 'JavaScript', icon: '/logo/js.png' },
+        { name: 'React JS', icon: '/logo/react.png' },
+        { name: 'Tailwind CSS', icon: '/logo/tailwind.png' },
+        { name: 'Framer Motion', icon: '/logo/framer-motion.png' },
+        { name: 'Bootstrap', icon: '/logo/bootstrap.svg' },
+    ],
+    backend: [
+        { name: 'Node.js', icon: '/logo/node.png' },
     ],
     tools: [
-        {
-            name: 'Git',
-            icon: '/logo/git.png',
-        },
-        {
-            name: 'Docker',
-            icon: '/logo/docker.svg',
-        },
-        {
-            name: 'AWS (S3, EC2, API Gateway, DynamoDB, Textract)',
-            icon: '/logo/aws.png',
-        },
+        { name: 'Git', icon: '/logo/git.png' },
+        { name: 'GitHub', icon: '/logo/github.png' },
+        { name: 'Docker', icon: '/logo/docker.svg' },
     ],
 };
 
@@ -115,61 +67,56 @@ export const PROJECTS = [
         ],
     },
     {
-        title: 'AI Resume Screener',
-        year: 2025,
-        description:
-            'A static website to upload resumes (PDF/DOC) and process them using AWS services like S3, Textract, DynamoDB, and API Gateway to extract and analyze key information for screening. (Not hosted)',
-        role: 'Designed and built the solution architecture, implemented resume upload and processing pipeline using AWS services.',
-        techStack: ['AWS S3', 'AWS Textract', 'DynamoDB', 'API Gateway', 'Static Website'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
-        images: [],
+        title: 'AI-Powered Resume Screener',
         slug: 'ai-resume-screener',
-    },
-    {
-        title: 'JR Events Portfolio',
-        year: 2024,
-        description:
-            'A portfolio website for a balloon and flower decoration business to showcase event designs and services. (Not hosted)',
-        role: 'Built static pages and galleries highlighting different event decoration categories.',
-        techStack: ['HTML', 'CSS', 'JavaScript', 'Static Website'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
-        images: [],
-        slug: 'jr-events-portfolio',
-    },
-    {
-        title: 'Budget Rooms Finder',
         year: 2025,
-        description:
-            'A static website concept to list budget rooms and small rental houses for middle-class and low-income families, addressing the lack of online listings for small rentals. (Not hosted)',
-        role: 'Designed information architecture and listing layout tailored for quick discovery of affordable rentals.',
-        techStack: ['HTML', 'CSS', 'JavaScript', 'Static Website'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
-        images: [],
-        slug: 'budget-rooms',
-    },
-    {
-        title: 'IoT Portable Water Cooler & Heater',
-        slug: 'iot-water-cooler-heater',
-        year: 2024,
-        description:
-            'An IoT-based system that cools or heats water based on ambient room temperature using Peltier module, heat sink, thermistor/DHT11, and Arduino Uno. Potential use in industries, data centers, and servers. (Prototype; not hosted)',
-        role: 'Built the hardware prototype and control logic, calibrated temperature thresholds and control.',
-        techStack: ['Arduino Uno', 'Peltier Module', 'Heat Sink', 'DHT11', 'Thermistor'],
+        description: 'Serverless event-driven pipeline that auto-extracts structured data from resumes and applies NLP keyword-matching for automated candidate ranking. REST API endpoints for frontend integration.',
+        role: 'Designed secure data handling via IAM/S3 policies and published as a Scopus-indexed research project.',
+        techStack: ['Python', 'AWS Lambda', 'S3', 'API Gateway', 'NLP'],
         thumbnail: '/projects/thumbnail/epikcart.jpg',
         longThumbnail: '/projects/long/epikcart.jpg',
         images: [],
     },
     {
-        title: 'AI Waste Segregation Bin',
-        slug: 'ai-waste-segregation-bin',
+        title: 'Smart Waste Segregator',
+        slug: 'smart-waste-segregator',
         year: 2024,
-        description:
-            'A smart bin that classifies waste types such as metal, wet, dry, and plastic using AI-based image classification, aimed for use in restaurants and remote areas. (Prototype; not hosted)',
-        role: 'Developed dataset and model pipeline for classification; designed bin workflow.',
-        techStack: ['Computer Vision', 'Embedded', 'Arduino/RPi (concept)'],
+        description: 'IoT device using computer vision and sensor arrays to classify waste into 4 categories (Wet, Dry, Metal, Plastic) via servo motors and rotary components.',
+        role: 'Developed computer vision model, integrated hardware components, and authored a Scopus-indexed paper.',
+        techStack: ['Computer Vision', 'Arduino', 'Sensors', 'Embedded C'],
+        thumbnail: '/projects/thumbnail/epikcart.jpg',
+        longThumbnail: '/projects/long/epikcart.jpg',
+        images: [],
+    },
+    {
+        title: 'Portable Smart Water Cooler v1 & v2',
+        slug: 'smart-water-cooler',
+        year: 2024,
+        description: 'Thermoelectric cooler using Arduino Uno, Peltier Modules, and DC fans. Version 2 includes PWM-based adaptive temperature control to automatically cool or heat based on ambient temperature.',
+        role: 'Built hardware, configured embedded C logic, and optimized thermal efficiency.',
+        techStack: ['Arduino Uno', 'Peltier Module', 'PWM', 'Embedded C'],
+        thumbnail: '/projects/thumbnail/epikcart.jpg',
+        longThumbnail: '/projects/long/epikcart.jpg',
+        images: [],
+    },
+    {
+        title: 'My Wardrobe',
+        slug: 'my-wardrobe',
+        year: 2024,
+        description: 'A personal fashion catalogue website showcasing curated clothing pieces—with individual brand reviews, styling notes, and direct affiliate purchase links for monetization.',
+        role: 'Combined frontend web development with real-world affiliate marketing, generating passive income.',
+        techStack: ['React', 'HTML/CSS', 'Affiliate API', 'Canva'],
+        thumbnail: '/projects/thumbnail/epikcart.jpg',
+        longThumbnail: '/projects/long/epikcart.jpg',
+        images: [],
+    },
+    {
+        title: 'Jai Sree Events — Design Website',
+        slug: 'jai-sree-events',
+        year: 2024,
+        description: 'A real enterprise website for a local event business. Features transparent pricing and gallery modules that reduced prospect decision-making time by 25%.',
+        role: 'Developed UI/UX, integrated affiliate links, and increased client inquiries by 20%+. Built using React.',
+        techStack: ['React', 'CSS', 'Canva', 'Vercel', 'Affiliate Integration'],
         thumbnail: '/projects/thumbnail/epikcart.jpg',
         longThumbnail: '/projects/long/epikcart.jpg',
         images: [],
@@ -178,24 +125,82 @@ export const PROJECTS = [
 
 export const MY_EXPERIENCE = [
     {
+        title: 'Business Operations Intern',
+        company: 'Confidential Organisation',
+        duration: 'Aug 2025 - Dec 2025',
+    },
+    {
         title: 'AI & Cloud Virtual Intern',
-        company: 'IBM',
-        duration: 'Jun 2025 - Aug 2025',
+        company: 'Edunet Foundation / IBM SkillsBuild',
+        duration: 'Jul 2025 - Aug 2025',
     },
     {
-        title: 'AWS re/Start Intern (Cloud/SRE)',
-        company: 'Tech Mahindra Smart Academy',
-        duration: 'Dec 2024 - Apr 2025',
+        title: 'Data Engineering Virtual Intern',
+        company: 'AWS Academy / EduSkills',
+        duration: 'Jan 2025 - Mar 2025',
     },
     {
-        title: 'Marketing & Operations Intern',
-        company: 'American Brew Crafts',
-        duration: 'Aug 2024 - Dec 2024',
+        title: 'Cloud Practitioner — AWS re/START',
+        company: 'TECH Mahindra Smart Academy',
+        duration: 'Jan 2025 - Apr 2025',
     },
     {
-        title: 'Frontend Developer Intern',
+        title: 'Front-End Developer Intern',
         company: 'Lead Hector',
-        duration: 'Jun 2023 - Aug 2023',
+        duration: 'Apr 2024 - May 2024',
+    },
+    {
+        title: 'Software Development Intern',
+        company: 'Vincense Software Solutions',
+        duration: 'May 2023',
+    },
+    {
+        title: 'Independent Trader & Portfolio Advisor',
+        company: 'Self-directed',
+        duration: '2022 - Present',
+    },
+    {
+        title: 'Graphic Designer & Visual Content Creator',
+        company: 'Freelance / Internship',
+        duration: '2021 - Present',
     },
 ];
 
+export const MY_EDUCATION = [
+    {
+        degree: 'B.Tech — Electronics and Computer Engineering',
+        institution: 'Vignan Institute of Information Technology, Visakhapatnam',
+        location: 'Visakhapatnam',
+        duration: 'Dec 2021 - May 2025',
+        grade: 'GPA: 8.5 / 10',
+    },
+    {
+        degree: 'Intermediate (MPC) — Class XII',
+        institution: 'Sri Chaitanya Bharathi Bhavan',
+        location: 'Visakhapatnam',
+        duration: '2019 - 2021',
+        grade: '75%',
+    },
+    {
+        degree: 'Secondary School — Class X',
+        institution: 'Pollock\'s Lotus School',
+        location: 'Visakhapatnam',
+        duration: 'Passed 2019',
+        grade: 'CGPA: 8.5',
+    },
+];
+
+export const MY_CERTIFICATIONS = [
+    { name: 'AWS re/START Graduate', issuer: 'Amazon Web Services', year: 'Apr 2025' },
+    { name: 'Certificate in AWS re/START', issuer: 'TECH Mahindra Smart Academy', year: 'May 2025' },
+    { name: 'AWS Academy Graduate — Data Engineering', issuer: 'AWS Academy', year: 'Aug 2025' },
+    { name: 'AWS Academy Graduate — Cloud Foundations', issuer: 'AWS Academy', year: 'Aug 2025' },
+    { name: 'Getting Started with Artificial Intelligence', issuer: 'IBM SkillsBuild', year: 'Jul 2025' },
+    { name: 'Journey to Cloud: Envisioning Your Solution', issuer: 'IBM SkillsBuild', year: 'Jul 2025' },
+    { name: 'Project Management Fundamentals', issuer: 'IBM SkillsBuild / IPMA', year: 'Aug 2025' },
+    { name: 'Web Development Fundamentals', issuer: 'IBM SkillsBuild', year: 'Nov 2025' },
+    { name: 'NoSQL Database Essentials', issuer: 'IBM / edX', year: '2024' },
+    { name: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', year: 'Jul 2024' },
+    { name: 'NPTEL Software Engineering', issuer: 'NPTEL / IIT', year: 'Oct 2024' },
+    { name: 'MATLAB Onramp', issuer: 'MathWorks', year: 'Jun 2023' },
+];
