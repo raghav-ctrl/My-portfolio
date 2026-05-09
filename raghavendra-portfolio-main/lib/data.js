@@ -9,6 +9,7 @@ export const GENERAL_INFO = {
 export const SOCIAL_LINKS = [
     { name: 'github', url: 'https://github.com/raghav-ctrl' },
     { name: 'linkedin', url: 'https://in.linkedin.com/in/raghavendra-rahul-1b3b40283' },
+    { name: 'credly', url: 'https://www.credly.com/users/thagarampudi-raghavendra-rahul' },
 ];
 
 export const MY_STACK = {

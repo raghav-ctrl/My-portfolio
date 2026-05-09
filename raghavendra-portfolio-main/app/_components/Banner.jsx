@@ -230,8 +230,8 @@ const Banner = () => {
                                                     .toUpperCase()}
                                             </a>
                                         ))}
-                                        <span className="hero-card-link-item">
-                                            EMAIL @{GENERAL_INFO.email.split('@')[0].toUpperCase()}
+                                        <span className="hero-card-link-item normal-case">
+                                            {GENERAL_INFO.email}
                                         </span>
                                     </div>
                                 </div>
