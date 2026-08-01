@@ -12,12 +12,14 @@ const ParticleBackground = () => {
         if (typeof window === 'undefined') return;
         
         particlesRef.current.forEach((particle) => {
+            if (!particle) return;
             gsap.set(particle, {
                 width: Math.random() * 3 + 1,
                 height: Math.random() * 3 + 1,
                 opacity: Math.random(),
                 left: Math.random() * window.innerWidth,
                 top: Math.random() * (window.innerHeight + 1),
+                force3D: true,
             });
 
             gsap.to(particle, {
@@ -26,20 +28,20 @@ const ParticleBackground = () => {
                 opacity: 0,
                 repeat: -1,
                 ease: 'none',
-                // yoyo: true,
+                force3D: true,
             });
         });
     }, []);
 
     return (
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 50 }).map((_, i) => (
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden transform-gpu">
+            {Array.from({ length: 20 }).map((_, i) => (
                 <div
                     key={i}
                     ref={(el) => {
                         if (el) particlesRef.current[i] = el;
                     }}
-                    className="absolute rounded-full bg-foreground/20"
+                    className="absolute rounded-full bg-foreground/20 [will-change:transform]"
                 ></div>
             ))}
         </div>

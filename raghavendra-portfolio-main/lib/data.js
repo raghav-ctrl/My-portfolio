@@ -39,43 +39,14 @@ export const MY_STACK = {
 
 export const PROJECTS = [
     {
-        title: 'Epikcart',
-        slug: 'epikcart',
-        year: 2023,
-        description: `Epikcart is a feature-rich, scalable e-commerce platform tailored for large businesses. It features dynamic product filtering, multi-language support with RTL, advanced inventory management, order tracking, and refund systems, offering a comprehensive solution for multi-vendor operations.`,
-        role: `As the frontend developer in a team of five, I: <br/>
-        - Built the frontend from scratch using React, Redux, RTK Query, and Tailwind CSS.<br/>
-        - Developed dynamic filtering logic for the product search page with admin-configurable parameters.<br/>
-        - Integrated multi-language support with React i18n, including RTL handling.<br/>
-        - Delivered a responsive, user-friendly interface in collaboration with the UI/UX designer.`,
-        techStack: [
-            'React',
-            'Redux',
-            'React i18n',
-            'Tailwind CSS',
-            'Framer Motion',
-            'debouncing',
-            'Api Integration',
-        ],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
-        images: [
-            '/projects/images/epikcart-1.png',
-            '/projects/images/epikcart-2.png',
-            '/projects/images/epikcart-3.png',
-            '/projects/images/epikcart-4.png',
-            '/projects/images/epikcart-5.png',
-        ],
-    },
-    {
         title: 'AI-Powered Resume Screener',
         slug: 'ai-resume-screener',
         year: 2025,
         description: 'Serverless event-driven pipeline that auto-extracts structured data from resumes and applies NLP keyword-matching for automated candidate ranking. REST API endpoints for frontend integration.',
         role: 'Designed secure data handling via IAM/S3 policies and published as a Scopus-indexed research project.',
         techStack: ['Python', 'AWS Lambda', 'S3', 'API Gateway', 'NLP'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
+        thumbnail: '',
+        longThumbnail: '',
         images: [],
     },
     {
@@ -85,8 +56,8 @@ export const PROJECTS = [
         description: 'IoT device using computer vision and sensor arrays to classify waste into 4 categories (Wet, Dry, Metal, Plastic) via servo motors and rotary components.',
         role: 'Developed computer vision model, integrated hardware components, and authored a Scopus-indexed paper.',
         techStack: ['Computer Vision', 'Arduino', 'Sensors', 'Embedded C'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
+        thumbnail: '',
+        longThumbnail: '',
         images: [],
     },
     {
@@ -96,8 +67,8 @@ export const PROJECTS = [
         description: 'Thermoelectric cooler using Arduino Uno, Peltier Modules, and DC fans. Version 2 includes PWM-based adaptive temperature control to automatically cool or heat based on ambient temperature.',
         role: 'Built hardware, configured embedded C logic, and optimized thermal efficiency.',
         techStack: ['Arduino Uno', 'Peltier Module', 'PWM', 'Embedded C'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
+        thumbnail: '',
+        longThumbnail: '',
         images: [],
     },
     {
@@ -107,8 +78,8 @@ export const PROJECTS = [
         description: 'A personal fashion catalogue website showcasing curated clothing pieces—with individual brand reviews, styling notes, and direct affiliate purchase links for monetization.',
         role: 'Combined frontend web development with real-world affiliate marketing, generating passive income.',
         techStack: ['React', 'HTML/CSS', 'Affiliate API', 'Canva'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
+        thumbnail: '',
+        longThumbnail: '',
         images: [],
     },
     {
@@ -118,13 +89,18 @@ export const PROJECTS = [
         description: 'A real enterprise website for a local event business. Features transparent pricing and gallery modules that reduced prospect decision-making time by 25%.',
         role: 'Developed UI/UX, integrated affiliate links, and increased client inquiries by 20%+. Built using React.',
         techStack: ['React', 'CSS', 'Canva', 'Vercel', 'Affiliate Integration'],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
+        thumbnail: '',
+        longThumbnail: '',
         images: [],
     },
 ];
 
 export const MY_EXPERIENCE = [
+    {
+        title: 'Graduate Apprentice Trainee — Telecommunication & Instrumentation',
+        company: 'RINL (Vizag Steel), Visakhapatnam',
+        duration: 'Mar 2026 - Present',
+    },
     {
         title: 'Business Operations Intern',
         company: 'Confidential Organisation',

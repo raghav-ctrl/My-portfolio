@@ -11,22 +11,27 @@ const CustomCursor = () => {
     useGSAP((context, contextSafe) => {
         if (typeof window !== 'undefined' && window.innerWidth < 768) return;
 
+        const xTo = gsap.quickTo(svgRef.current, 'x', { duration: 0.15, ease: 'power2.out' });
+        const yTo = gsap.quickTo(svgRef.current, 'y', { duration: 0.15, ease: 'power2.out' });
+
+        let hasMoved = false;
+
         const handleMouseMove = contextSafe?.((e) => {
             if (!svgRef.current) return;
 
             const { clientX, clientY } = e;
 
-            gsap.to(svgRef.current, {
-                x: clientX,
-                y: clientY,
-                ease: 'power2.out',
-                duration: 0.25,
-                opacity: 1,
-            });
+            xTo(clientX);
+            yTo(clientY);
+
+            if (!hasMoved) {
+                gsap.set(svgRef.current, { opacity: 1 });
+                hasMoved = true;
+            }
         });
 
         if (handleMouseMove) {
-            window.addEventListener('mousemove', handleMouseMove);
+            window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
             return () => {
                 window.removeEventListener('mousemove', handleMouseMove);
@@ -39,7 +44,7 @@ const CustomCursor = () => {
             width="27"
             height="30"
             viewBox="0 0 27 30"
-            className="hidden md:block fixed top-0 left-0 opacity-0 z-[50] pointer-events-none" // -translate-x-1/2 -translate-y-1/2
+            className="hidden md:block fixed top-0 left-0 opacity-0 z-[50] pointer-events-none transform-gpu [will-change:transform]" // -translate-x-1/2 -translate-y-1/2
             fill="none"
             id="cursor"
             strokeWidth="2"

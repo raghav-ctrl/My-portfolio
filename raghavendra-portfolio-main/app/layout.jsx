@@ -1,5 +1,5 @@
 import { Anton, Roboto_Flex } from 'next/font/google';
-import { ReactLenis } from 'lenis/react';
+import SmoothScroll from '@/components/SmoothScroll';
 
 import 'lenis/dist/lenis.css';
 import './globals.css';
@@ -49,13 +49,7 @@ export default function RootLayout({ children }) {
             <body
                 className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
             >
-                <ReactLenis
-                    root
-                    options={{
-                        lerp: 0.1,
-                        duration: 1.4,
-                    }}
-                >
+                <SmoothScroll>
                     {/* <a
                         href="https://forms.gle/t73XYJgWD5cJNr6e8"
                         target="_blank"
@@ -74,7 +68,7 @@ export default function RootLayout({ children }) {
                     <ScrollProgressIndicator />
                     <ParticleBackground />
                     <StickyEmail />
-                </ReactLenis>
+                </SmoothScroll>
             </body>
         </html>
     );

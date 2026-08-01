@@ -5,99 +5,120 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
 import Image from 'next/image';
-import React, { useRef } from 'react';
-import { Code } from 'lucide-react';
+import { Cloud, Code2, Database, Layers3, Server, Wrench } from 'lucide-react';
+import { useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const CATEGORY_META = {
+    cloud: { icon: Cloud, label: 'Cloud' },
+    database: { icon: Database, label: 'Database' },
+    frontend: { icon: Layers3, label: 'Frontend' },
+    backend: { icon: Server, label: 'Backend' },
+    tools: { icon: Wrench, label: 'Tools' },
+};
 
 const Skills = () => {
     const containerRef = useRef(null);
 
     useGSAP(
         () => {
-            const slideUpEl =
-                containerRef.current?.querySelectorAll('.slide-up');
-
-            if (!slideUpEl?.length) return;
-
-            const tl = gsap.timeline({
+            gsap.from('[data-skill-row]', {
+                y: 30,
+                opacity: 0,
+                duration: 0.7,
+                ease: 'power3.out',
+                stagger: 0.1,
                 scrollTrigger: {
                     trigger: containerRef.current,
-                    start: 'top 80%',
-                    end: 'bottom 80%',
-                    scrub: 0.5,
+                    start: 'top 75%',
+                    toggleActions: 'play none none reverse',
                 },
             });
 
-            tl.from('.slide-up', {
+            gsap.from('[data-skill-chip]', {
+                y: 16,
                 opacity: 0,
-                y: 40,
-                ease: 'none',
-                stagger: 0.4,
-            });
-        },
-        { scope: containerRef },
-    );
-
-    useGSAP(
-        () => {
-            const tl = gsap.timeline({
+                scale: 0.9,
+                duration: 0.5,
+                ease: 'back.out(1.4)',
+                stagger: 0.025,
                 scrollTrigger: {
                     trigger: containerRef.current,
-                    start: 'bottom 50%',
-                    end: 'bottom 10%',
-                    scrub: 1,
+                    start: 'top 68%',
+                    toggleActions: 'play none none reverse',
                 },
             });
-
-            tl.to(containerRef.current, {
-                y: -150,
-                opacity: 0,
-            });
         },
-        { scope: containerRef },
+        { scope: containerRef, dependencies: [] },
     );
+
+    const entries = Object.entries(MY_STACK);
 
     return (
-        <section id="my-stack" ref={containerRef}>
+        <section className="hero-bg themed-section" id="my-stack" ref={containerRef}>
             <div className="container">
-                <SectionTitle 
-                    title="My Stack" 
-                    icon={<Code size={28} className="text-primary" strokeWidth={1.5} />} 
+                <SectionTitle
+                    title="My Stack"
+                    icon={<Code2 size={28} className="text-primary" strokeWidth={1.6} />}
                 />
 
-                <div className="space-y-20">
-                    {Object.entries(MY_STACK).map(([key, value]) => (
-                        <div className="grid sm:grid-cols-12" key={key}>
-                            <div className="sm:col-span-5">
-                                <p className="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">
-                                    {key}
-                                </p>
-                            </div>
+                <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                    <p className="section-lead">
+                        I work across interfaces, APIs, cloud, and delivery tooling,
+                        with an emphasis on polished frontend systems and scalable
+                        product architecture.
+                    </p>
+                    <div className="glass-pill">Modern frontend + cloud-ready execution</div>
+                </div>
 
-                            <div className="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                                {value.map((item) => (
-                                    <div
-                                        className="slide-up flex gap-3.5 items-center leading-none"
-                                        key={item.name}
-                                    >
-                                        <div>
-                                            <Image
-                                                src={item.icon}
-                                                alt={item.name}
-                                                width="40"
-                                                height="40"
-                                                className="max-h-10"
-                                            />
-                                        </div>
-                                        <span className="text-2xl capitalize">
-                                            {item.name}
-                                        </span>
+                {/* Compact skill rows */}
+                <div className="skill-rows-container">
+                    {entries.map(([key, value], index) => {
+                        const meta = CATEGORY_META[key];
+                        const Icon = meta.icon;
+
+                        return (
+                            <div
+                                className="skill-row"
+                                data-skill-row
+                                key={key}
+                            >
+                                {/* Category label */}
+                                <div className="skill-row-label">
+                                    <div className="skill-row-icon-wrap">
+                                        <Icon size={20} strokeWidth={1.6} />
                                     </div>
-                                ))}
+                                    <span className="skill-row-category">{meta.label}</span>
+                                </div>
+
+                                {/* Divider */}
+                                <div className="skill-row-divider" aria-hidden="true" />
+
+                                {/* Chips */}
+                                <div className="skill-row-chips">
+                                    {value.map((item) => (
+                                        <div
+                                            className="skill-chip"
+                                            data-skill-chip
+                                            key={item.name}
+                                        >
+                                            <span className="skill-chip-icon">
+                                                <Image
+                                                    src={item.icon}
+                                                    alt={item.name}
+                                                    width={24}
+                                                    height={24}
+                                                    className="max-h-6 w-auto"
+                                                />
+                                            </span>
+                                            <span className="skill-chip-name">{item.name}</span>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </section>
@@ -105,4 +126,3 @@ const Skills = () => {
 };
 
 export default Skills;
-

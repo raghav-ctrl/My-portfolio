@@ -35,6 +35,8 @@ const Preloader = () => {
                     preloaderRef.current,
                     {
                         autoAlpha: 0,
+                        display: 'none',
+                        pointerEvents: 'none',
                     },
                     '<0.5',
                 );

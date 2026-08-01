@@ -51,9 +51,25 @@ const MENU_LINKS = [
     },
 ];
 
+import { useLenis } from 'lenis/react';
+
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const router = useRouter();
+    const lenis = useLenis();
+
+    const handleNavClick = (url) => {
+        setIsMenuOpen(false);
+        if (url.startsWith('/#') || url === '/') {
+            const targetId = url === '/' ? 'banner' : url.substring(2);
+            const element = document.getElementById(targetId);
+            if (element && lenis) {
+                lenis.scrollTo(element, { duration: 1.2, offset: -20 });
+                return;
+            }
+        }
+        router.push(url);
+    };
 
     return (
         <>
@@ -97,9 +113,9 @@ const Navbar = () => {
 
             <div
                 className={cn(
-                    'fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-3rem)] transform translate-x-full transition-transform duration-700 z-[50] overflow-hidden gap-y-14',
-                    'flex flex-col lg:justify-center py-10',
-                    { 'translate-x-0': isMenuOpen },
+                    'fixed top-0 right-0 h-[100dvh] max-h-[100dvh] w-[500px] max-w-[calc(100vw-1.5rem)] sm:max-w-[calc(100vw-3rem)] transform translate-x-full transition-transform duration-700 z-[50] overflow-y-auto overflow-x-hidden gap-y-10 py-10 pb-16',
+                    'flex flex-col lg:justify-center',
+                    { 'translate-x-0': isMenuOpen, 'pointer-events-none': !isMenuOpen },
                 )}
             >
                 <div
@@ -111,7 +127,7 @@ const Navbar = () => {
                     )}
                 ></div>
 
-                <div className="grow flex md:items-center w-full max-w-[300px] mx-8 sm:mx-auto">
+                <div className="grow flex md:items-center w-full max-w-[320px] px-6 sm:px-0 mx-auto">
                     <div className="flex gap-10 lg:justify-between max-lg:flex-col w-full">
                         <div className="max-lg:order-2">
                             <p className="text-muted-foreground mb-5 md:mb-8">
@@ -140,10 +156,7 @@ const Navbar = () => {
                                 {MENU_LINKS.map((link, idx) => (
                                     <li key={link.name}>
                                         <button
-                                            onClick={() => {
-                                                router.push(link.url);
-                                                setIsMenuOpen(false);
-                                            }}
+                                            onClick={() => handleNavClick(link.url)}
                                             className="group text-xl flex items-center gap-3"
                                         >
                                             <span
@@ -166,9 +179,9 @@ const Navbar = () => {
                     </div>
                 </div>
 
-                <div className="w-full max-w-[300px] mx-8 sm:mx-auto">
+                <div className="w-full max-w-[320px] px-6 sm:px-0 mx-auto">
                     <p className="text-muted-foreground mb-4">GET IN TOUCH</p>
-                    <a href={`mailto:${GENERAL_INFO.email}`}>
+                    <a href={`mailto:${GENERAL_INFO.email}`} className="break-all hover:underline">
                         {GENERAL_INFO.email}
                     </a>
                 </div>

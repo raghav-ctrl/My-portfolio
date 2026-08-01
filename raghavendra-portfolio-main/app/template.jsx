@@ -20,7 +20,7 @@ export default function Template({ children }) {
             .to('.page-transition', {
                 yPercent: -100,
             });
-    });
+    }, []);
 
     return (
         <div>

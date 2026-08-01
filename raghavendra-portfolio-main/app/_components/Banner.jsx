@@ -85,7 +85,7 @@ const Banner = () => {
             // Step 3: Scroll indicator fades in
             masterTl.from('.scroll-indicator', { y: 20, opacity: 0, duration: 0.5 }, '-=0.5');
         },
-        { scope: containerRef },
+        { scope: containerRef, dependencies: [] },
     );
 
     // Cards scroll animation (Pinned)
@@ -121,39 +121,16 @@ const Banner = () => {
                 );
             });
 
-            // Continuous floating animation — more pronounced bob + sway
+            // Add CSS-based floating animation classes instead of GSAP infinite tweens
+            // This avoids 6 concurrent GSAP tweens (3 per card × 2 cards)
             wrappers.forEach((wrapper, i) => {
                 const card = wrapper.querySelector('.hero-card-white');
-                // Vertical float
-                gsap.to(card, {
-                    y: -20 - i * 8,
-                    duration: 3.0 + i * 0.5,
-                    delay: i * 0.4,
-                    ease: 'sine.inOut',
-                    yoyo: true,
-                    repeat: -1,
-                });
-                // Horizontal sway
-                gsap.to(card, {
-                    x: (i % 2 === 0 ? 8 : -8),
-                    duration: 4.0 + i * 0.7,
-                    delay: i * 0.3,
-                    ease: 'sine.inOut',
-                    yoyo: true,
-                    repeat: -1,
-                });
-                // Subtle rotation oscillation
-                gsap.to(card, {
-                    rotation: (i % 2 === 0 ? 2 : -2),
-                    duration: 5.0 + i * 0.8,
-                    delay: i * 0.6,
-                    ease: 'sine.inOut',
-                    yoyo: true,
-                    repeat: -1,
-                });
+                if (card) {
+                    card.classList.add(i === 0 ? 'float-card-1' : 'float-card-2');
+                }
             });
         },
-        { scope: containerRef },
+        { scope: containerRef, dependencies: [] },
     );
 
     // Scroll fade out for title text
@@ -170,13 +147,13 @@ const Banner = () => {
 
             tl.to('.banner-title', { y: -100, opacity: 0 });
         },
-        { scope: containerRef },
+        { scope: containerRef, dependencies: [] },
     );
 
     return (
         <section className="relative overflow-hidden hero-bg" id="banner">
             <div
-                className="container h-[100svh] min-h-[700px] flex items-center justify-center relative"
+                className="container h-[100svh] min-h-[560px] md:min-h-[700px] flex items-center justify-center relative"
                 ref={containerRef}
             >
                 {/* Giant Background Typography */}
@@ -281,16 +258,18 @@ const Banner = () => {
                 </div>
 
                 {/* Mobile: Cards at bottom */}
-                <div className="md:hidden absolute bottom-6 left-0 right-0 px-4 z-[5]">
+                <div className="md:hidden absolute bottom-4 sm:bottom-6 left-0 right-0 px-4 z-[5] max-w-md mx-auto">
                     <div className="flex gap-3 justify-center">
                         {/* Mobile Card 1 */}
                         <div className="hero-parallax-wrapper flex-1" style={{ transform: 'rotate(-2deg)' }}>
-                            <div className="hero-card-white hero-card-mobile">
-                                <div className="hero-card-dot"></div>
-                                <h4 className="hero-card-label text-sm">DEVELOPED BY</h4>
-                                <p className="hero-card-sublabel text-xs">(T.R. RAHUL)</p>
-                                <div className="hero-card-links mt-2">
-                                    <span className="hero-card-link-item text-[9px]">
+                            <div className="hero-card-white hero-card-mobile flex flex-col justify-between">
+                                <div>
+                                    <div className="hero-card-dot" style={{ background: 'hsl(var(--primary))' }}></div>
+                                    <h4 className="hero-card-label text-[11px] sm:text-xs">DEVELOPED BY</h4>
+                                    <p className="hero-card-sublabel text-[10px] text-muted-foreground mt-0.5 mb-1.5">(T.R. RAHUL)</p>
+                                </div>
+                                <div className="hero-card-links">
+                                    <span className="hero-card-link-item text-[9px] truncate block">
                                         GITHUB @RAGHAV-CTRL
                                     </span>
                                 </div>
@@ -299,10 +278,16 @@ const Banner = () => {
 
                         {/* Mobile Card 2 */}
                         <div className="hero-parallax-wrapper flex-1" style={{ transform: 'rotate(2deg)' }}>
-                            <div className="hero-card-white hero-card-mobile">
-                                <div className="hero-card-dot"></div>
-                                <h4 className="hero-card-label text-sm">CONTACT</h4>
-                                <h3 className="hero-card-monogram text-3xl mt-2">TRR</h3>
+                            <div className="hero-card-white hero-card-mobile flex flex-col justify-between">
+                                <div>
+                                    <div className="hero-card-dot" style={{ background: 'hsl(var(--secondary))' }}></div>
+                                    <h4 className="hero-card-label text-[11px] sm:text-xs">ACADEMICS & EXP</h4>
+                                    <p className="hero-card-sublabel text-[9px] text-muted-foreground mt-0.5 mb-1.5">5 INTERNSHIPS</p>
+                                </div>
+                                <div className="flex items-end justify-between">
+                                    <h3 className="hero-card-monogram text-2xl sm:text-3xl">TRR</h3>
+                                    <span className="text-[9px] font-semibold tracking-wider text-muted-foreground">PROFILE</span>
+                                </div>
                             </div>
                         </div>
                     </div>

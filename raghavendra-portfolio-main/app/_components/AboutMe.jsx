@@ -8,47 +8,87 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const AboutMe = () => {
     const container = React.useRef(null);
+    const cardsGridRef = React.useRef(null);
 
     useGSAP(
         () => {
-            const tl = gsap.timeline({
+            gsap.from('.slide-up-and-fade', {
+                y: 80,
+                opacity: 0,
+                duration: 1.2,
+                ease: 'power4.out',
+                stagger: 0.15,
                 scrollTrigger: {
-                    id: 'about-me-in',
                     trigger: container.current,
-                    start: 'top 70%',
-                    end: 'bottom bottom',
-                    scrub: 0.5,
+                    start: 'top 75%',
+                    toggleActions: 'play none none reverse',
                 },
             });
 
-            tl.from('.slide-up-and-fade', {
-                y: 150,
-                opacity: 0,
-                stagger: 0.05,
-            });
-        },
-        { scope: container },
-    );
+            // Card entrance: Left card flies from left (-180px), right card flies from right (+180px)
+            const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
-    useGSAP(
-        () => {
-            const tl = gsap.timeline({
+            gsap.from('[data-about-card-left]', {
+                x: isMobile ? -60 : -180,
+                y: 40,
+                rotate: isMobile ? -4 : -8,
+                opacity: 0,
+                scale: 0.92,
+                duration: 1.2,
+                ease: 'power3.out',
                 scrollTrigger: {
-                    id: 'about-me-out',
-                    trigger: container.current,
-                    start: 'bottom 50%',
-                    end: 'bottom 10%',
-                    scrub: 0.5,
+                    trigger: cardsGridRef.current,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse',
                 },
             });
 
-            tl.to('.slide-up-and-fade', {
-                y: -150,
+            gsap.from('[data-about-card-right]', {
+                x: isMobile ? 60 : 180,
+                y: 40,
+                rotate: isMobile ? 4 : 8,
                 opacity: 0,
-                stagger: 0.02,
+                scale: 0.92,
+                duration: 1.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: cardsGridRef.current,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse',
+                },
             });
+
+            // Gentle parallax lift (vertical motion + soft tilt, keeping cards 100% inside container boundaries)
+            const scrubTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: cardsGridRef.current,
+                    start: 'top 80%',
+                    end: 'bottom top',
+                    scrub: 1,
+                },
+            });
+
+            scrubTl.to(
+                '[data-about-card-left]',
+                {
+                    y: -50,
+                    rotate: -4,
+                    ease: 'none',
+                },
+                0,
+            );
+
+            scrubTl.to(
+                '[data-about-card-right]',
+                {
+                    y: -30,
+                    rotate: 4,
+                    ease: 'none',
+                },
+                0,
+            );
         },
-        { scope: container },
+        { scope: container, dependencies: [] },
     );
 
     return (
@@ -65,10 +105,10 @@ const AboutMe = () => {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 relative z-10">
-                    <div className="md:col-span-6 lg:col-span-5 slide-up-and-fade">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 relative z-10" ref={cardsGridRef}>
+                    <div className="md:col-span-6 lg:col-span-5" data-about-card-left>
                         {/* Premium Card 1 */}
-                        <div className="hero-card-white !w-full !h-auto !min-h-[380px] flex flex-col justify-between">
+                        <div className="hero-card-white !w-full !h-auto !min-h-[380px] flex flex-col justify-between float-card-1">
                             <div>
                                 <div className="hero-card-dot" style={{ background: 'hsl(var(--primary))' }}></div>
                                 <h4 className="hero-card-label">TECHNICAL FOUNDATION</h4>
@@ -84,9 +124,9 @@ const AboutMe = () => {
                         </div>
                     </div>
 
-                    <div className="md:col-span-6 lg:col-span-7 slide-up-and-fade mt-0 md:mt-12">
+                    <div className="md:col-span-6 lg:col-span-7 mt-0 md:mt-12" data-about-card-right>
                         {/* Premium Card 2 */}
-                        <div className="hero-card-white !w-full !h-auto !min-h-[380px] flex flex-col justify-between">
+                        <div className="hero-card-white !w-full !h-auto !min-h-[380px] flex flex-col justify-between float-card-2">
                             <div>
                                 <div className="hero-card-dot" style={{ background: 'hsl(var(--secondary))' }}></div>
                                 <h4 className="hero-card-label">MULTI-DISCIPLINARY APPROACH</h4>

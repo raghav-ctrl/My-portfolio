@@ -1,128 +1,68 @@
 import TransitionLink from '@/components/TransitionLink';
 import { cn } from '@/lib/utils';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { useRef } from 'react';
 
-gsap.registerPlugin(useGSAP);
-
-const Project = ({ index, project, selectedProject, onMouseEnter }) => {
-    const externalLinkSVGRef = useRef(null);
-
-    const { context, contextSafe } = useGSAP(() => {}, {
-        scope: externalLinkSVGRef,
-        revertOnUpdate: true,
-    });
-
-    const handleMouseEnter = contextSafe?.(() => {
-        onMouseEnter(project.slug);
-
-        const arrowLine = externalLinkSVGRef.current?.querySelector(
-            '#arrow-line',
-        );
-        const arrowCurb = externalLinkSVGRef.current?.querySelector(
-            '#arrow-curb',
-        );
-        const box = externalLinkSVGRef.current?.querySelector(
-            '#box',
-        );
-
-        gsap.set(box, {
-            opacity: 0,
-            strokeDasharray: box?.getTotalLength(),
-            strokeDashoffset: box?.getTotalLength(),
-        });
-        gsap.set(arrowLine, {
-            opacity: 0,
-            strokeDasharray: arrowLine?.getTotalLength(),
-            strokeDashoffset: arrowLine?.getTotalLength(),
-        });
-        gsap.set(arrowCurb, {
-            opacity: 0,
-            strokeDasharray: arrowCurb?.getTotalLength(),
-            strokeDashoffset: arrowCurb?.getTotalLength(),
-        });
-
-        const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
-        tl.to(externalLinkSVGRef.current, {
-            autoAlpha: 1,
-        })
-            .to(box, {
-                opacity: 1,
-                strokeDashoffset: 0,
-            })
-            .to(
-                arrowLine,
-                {
-                    opacity: 1,
-                    strokeDashoffset: 0,
-                },
-                '<0.2',
-            )
-            .to(arrowCurb, {
-                opacity: 1,
-                strokeDashoffset: 0,
-            })
-            .to(
-                externalLinkSVGRef.current,
-                {
-                    autoAlpha: 0,
-                },
-                '+=1',
-            );
-    });
-
-    const handleMouseLeave = contextSafe?.(() => {
-        context.kill();
-    });
-
+const Project = ({ index, project, isActive, onMouseEnter }) => {
     return (
         <TransitionLink
             href={`/projects/${project.slug}`}
             className={cn(
-                'card group block hover:-translate-y-1 transition-transform',
+                'group block themed-panel hover-lift p-3 md:p-4',
+                isActive && 'border-white/95 shadow-[0_40px_90px_rgba(79,33,49,0.16)]',
             )}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
+            onMouseEnter={() => onMouseEnter(project.slug)}
         >
-            {project.slug === 'epikcart' ? (
-                <div className="w-full overflow-hidden rounded-md mb-4">
+            <div className="project-media">
+                {project.thumbnail ? (
                     <Image
                         src={project.thumbnail}
                         alt={project.title}
                         width={800}
-                        height={500}
-                        className="w-full h-48 object-cover"
+                        height={560}
+                        className="h-36 w-full object-cover"
                         loading="lazy"
                     />
-                </div>
-            ) : (
-                <div className="w-full rounded-md mb-4 h-48 flex items-center justify-center bg-background-light">
-                    <span className="text-lg font-anton text-foreground">
-                        {project.title}
+                ) : (
+                    <div className="flex h-36 items-center justify-center px-4 text-center">
+                        <span className="font-anton text-xl uppercase leading-none text-foreground">
+                            {project.title}
+                        </span>
+                    </div>
+                )}
+
+                <div className="absolute left-4 top-4 z-10">
+                    <span className="glass-pill bg-white/72 px-3 py-2 text-[0.62rem]">
+                        {project.year}
                     </span>
                 </div>
-            )}
 
-            <div className="flex items-start gap-3">
-                <div className="font-anton text-sm text-muted-foreground mt-1">
-                    _{(index + 1).toString().padStart(2, '0')}.
+                <div className="absolute right-4 top-4 z-10">
+                    <span className="icon-badge h-11 w-11 rounded-full bg-white/88">
+                        <ArrowUpRight size={18} strokeWidth={1.8} />
+                    </span>
                 </div>
-                <div className="flex-1">
-                    <h4 className="text-2xl font-anton mb-2 text-foreground">
+            </div>
+
+            <div className="mt-3 flex items-start gap-3">
+                <span className="project-index !text-lg">
+                    _{String(index + 1).padStart(2, '0')}
+                </span>
+
+                <div className="min-w-0 flex-1">
+                    <h4 className="font-anton text-xl leading-none tracking-[-0.02em] text-white group-hover:text-indigo-400 transition-colors">
                         {project.title}
                     </h4>
-                    {project.slug !== 'epikcart' && (
-                        <p className="text-sm text-muted-foreground mb-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                            {project.description}
-                        </p>
-                    )}
-                    <div className="mt-2 flex flex-wrap gap-2 text-muted-foreground text-xs">
+
+                    <p className="mt-2 text-xs leading-5 text-slate-300 line-clamp-2">
+                        {project.description}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap gap-1.5">
                         {project.techStack.slice(0, 4).map((tech) => (
                             <span
                                 key={tech}
-                                className="text-xs px-2 py-1 rounded-full bg-background-light text-[color:var(--muted-foreground)]"
+                                className="surface-meta bg-white/10 text-indigo-200 border-indigo-500/20 text-[0.6rem] uppercase tracking-[0.18em] px-2 py-1"
                             >
                                 {tech}
                             </span>
@@ -135,4 +75,3 @@ const Project = ({ index, project, selectedProject, onMouseEnter }) => {
 };
 
 export default Project;
-

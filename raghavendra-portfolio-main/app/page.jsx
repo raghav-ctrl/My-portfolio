@@ -8,14 +8,16 @@ import ProjectList from './_components/ProjectList';
 
 export default function Home() {
     return (
-        <div className="page-">
+        <div className="site-shell">
             <Banner />
-            <AboutMe />
-            <Skills />
-            <Education />
-            <Certifications />
-            <Experiences />
-            <ProjectList />
+            <div className="section-flow">
+                <AboutMe />
+                <Skills />
+                <Education />
+                <Certifications />
+                <Experiences />
+                <ProjectList />
+            </div>
         </div>
     );
 }
