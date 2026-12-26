@@ -1,4 +1,5 @@
 'use client';
+import { animateAlternatingCards } from '@/lib/scrollAnimations';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
@@ -12,81 +13,33 @@ const AboutMe = () => {
 
     useGSAP(
         () => {
-            gsap.from('.slide-up-and-fade', {
-                y: 80,
-                opacity: 0,
-                duration: 1.2,
-                ease: 'power4.out',
-                stagger: 0.15,
-                scrollTrigger: {
-                    trigger: container.current,
-                    start: 'top 75%',
-                    toggleActions: 'play none none reverse',
-                },
-            });
-
-            // Card entrance: Left card flies from left (-180px), right card flies from right (+180px)
-            const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-
-            gsap.from('[data-about-card-left]', {
-                x: isMobile ? -60 : -180,
-                y: 40,
-                rotate: isMobile ? -4 : -8,
-                opacity: 0,
-                scale: 0.92,
-                duration: 1.2,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: cardsGridRef.current,
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse',
-                },
-            });
-
-            gsap.from('[data-about-card-right]', {
-                x: isMobile ? 60 : 180,
-                y: 40,
-                rotate: isMobile ? 4 : 8,
-                opacity: 0,
-                scale: 0.92,
-                duration: 1.2,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: cardsGridRef.current,
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse',
-                },
-            });
-
-            // Gentle parallax lift (vertical motion + soft tilt, keeping cards 100% inside container boundaries)
-            const scrubTl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: cardsGridRef.current,
-                    start: 'top 80%',
-                    end: 'bottom top',
-                    scrub: 1,
-                },
-            });
-
-            scrubTl.to(
-                '[data-about-card-left]',
+            gsap.fromTo(
+                '.slide-up-and-fade',
+                { y: 60, opacity: 0 },
                 {
-                    y: -50,
-                    rotate: -4,
-                    ease: 'none',
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.9,
+                    ease: 'power3.out',
+                    stagger: 0.12,
+                    scrollTrigger: {
+                        trigger: container.current,
+                        start: 'top 85%',
+                        end: 'bottom 15%',
+                        toggleActions: 'play reverse play reverse',
+                    },
                 },
-                0,
             );
 
-            scrubTl.to(
-                '[data-about-card-right]',
-                {
-                    y: -30,
-                    rotate: 4,
-                    ease: 'none',
-                },
-                0,
-            );
+            // Alternating left/right bidirectional float-in (top→bottom and bottom→top)
+            animateAlternatingCards('[data-about-card]', {
+                desktopX: 160,
+                mobileX: 55,
+                y: 30,
+                rotation: 5,
+                duration: 0.9,
+                scope: cardsGridRef.current,
+            });
         },
         { scope: container, dependencies: [] },
     );
@@ -106,7 +59,7 @@ const AboutMe = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 relative z-10" ref={cardsGridRef}>
-                    <div className="md:col-span-6 lg:col-span-5" data-about-card-left>
+                    <div className="md:col-span-6 lg:col-span-5" data-about-card>
                         {/* Premium Card 1 */}
                         <div className="hero-card-white !w-full !h-auto !min-h-[380px] flex flex-col justify-between float-card-1">
                             <div>
@@ -124,7 +77,7 @@ const AboutMe = () => {
                         </div>
                     </div>
 
-                    <div className="md:col-span-6 lg:col-span-7 mt-0 md:mt-12" data-about-card-right>
+                    <div className="md:col-span-6 lg:col-span-7 mt-0 md:mt-12" data-about-card>
                         {/* Premium Card 2 */}
                         <div className="hero-card-white !w-full !h-auto !min-h-[380px] flex flex-col justify-between float-card-2">
                             <div>

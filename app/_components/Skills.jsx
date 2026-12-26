@@ -1,6 +1,7 @@
 'use client';
 import SectionTitle from '@/components/SectionTitle';
 import { MY_STACK } from '@/lib/data';
+import { animateAlternatingCards } from '@/lib/scrollAnimations';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
@@ -23,32 +24,33 @@ const Skills = () => {
 
     useGSAP(
         () => {
-            gsap.from('[data-skill-row]', {
-                y: 30,
-                opacity: 0,
-                duration: 0.7,
-                ease: 'power3.out',
-                stagger: 0.1,
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 75%',
-                    toggleActions: 'play none none reverse',
-                },
+            animateAlternatingCards('[data-skill-row]', {
+                desktopX: 120,
+                mobileX: 48,
+                y: 20,
+                rotation: 2.5,
+                duration: 0.75,
+                scope: containerRef.current,
             });
 
-            gsap.from('[data-skill-chip]', {
-                y: 16,
-                opacity: 0,
-                scale: 0.9,
-                duration: 0.5,
-                ease: 'back.out(1.4)',
-                stagger: 0.025,
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 68%',
-                    toggleActions: 'play none none reverse',
+            gsap.fromTo(
+                '[data-skill-chip]',
+                { y: 14, opacity: 0, scale: 0.92 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.45,
+                    ease: 'back.out(1.4)',
+                    stagger: 0.02,
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: 'top 85%',
+                        end: 'bottom 15%',
+                        toggleActions: 'play reverse play reverse',
+                    },
                 },
-            });
+            );
         },
         { scope: containerRef, dependencies: [] },
     );
@@ -56,7 +58,7 @@ const Skills = () => {
     const entries = Object.entries(MY_STACK);
 
     return (
-        <section className="hero-bg themed-section" id="my-stack" ref={containerRef}>
+        <section className="themed-section section-skills-theme" id="my-stack" ref={containerRef}>
             <div className="container">
                 <SectionTitle
                     title="My Stack"

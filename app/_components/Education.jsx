@@ -1,6 +1,7 @@
 'use client';
 import SectionTitle from '@/components/SectionTitle';
 import { MY_EDUCATION } from '@/lib/data';
+import { animateAlternatingCards } from '@/lib/scrollAnimations';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
@@ -14,29 +15,30 @@ const Education = () => {
 
     useGSAP(
         () => {
-            gsap.from('[data-edu-item]', {
-                y: 40,
-                opacity: 0,
+            animateAlternatingCards('[data-edu-item]', {
+                desktopX: 120,
+                mobileX: 48,
+                y: 24,
+                rotation: 2.5,
                 duration: 0.8,
-                ease: 'power3.out',
-                stagger: 0.18,
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 75%',
-                    toggleActions: 'play none none reverse',
-                },
+                scope: containerRef.current,
             });
 
-            gsap.from('.timeline-line-fill', {
-                scaleY: 0,
-                duration: 1.4,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 75%',
-                    toggleActions: 'play none none reverse',
+            gsap.fromTo(
+                '.timeline-line-fill',
+                { scaleY: 0 },
+                {
+                    scaleY: 1,
+                    duration: 1.2,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: 'top 85%',
+                        end: 'bottom 15%',
+                        toggleActions: 'play reverse play reverse',
+                    },
                 },
-            });
+            );
         },
         { scope: containerRef, dependencies: [] },
     );

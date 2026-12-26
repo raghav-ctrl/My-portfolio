@@ -1,11 +1,12 @@
 'use client';
 import SectionTitle from '@/components/SectionTitle';
-import { PROJECTS } from '@/lib/data';
+import { GENERAL_INFO, PROJECTS } from '@/lib/data';
+import { animateAlternatingCards } from '@/lib/scrollAnimations';
 import { cn } from '@/lib/utils';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
-import { FolderGit2 } from 'lucide-react';
+import { ExternalLink, FolderGit2, Github } from 'lucide-react';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import Project from './Project';
@@ -22,31 +23,31 @@ const ProjectList = () => {
 
     useGSAP(
         () => {
-            gsap.from('[data-project-card]', {
-                y: 90,
-                opacity: 0,
-                scale: 0.93,
-                duration: 0.95,
-                ease: 'power3.out',
-                stagger: 0.12,
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 74%',
-                    toggleActions: 'play none none reverse',
-                },
+            animateAlternatingCards('[data-project-card]', {
+                desktopX: 110,
+                mobileX: 45,
+                y: 26,
+                rotation: 3,
+                duration: 0.8,
+                scope: containerRef.current,
             });
 
-            gsap.from('[data-project-preview]', {
-                x: 60,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 72%',
-                    toggleActions: 'play none none reverse',
+            gsap.fromTo(
+                '[data-project-preview]',
+                { x: 90, opacity: 0 },
+                {
+                    x: 0,
+                    opacity: 1,
+                    duration: 0.85,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: 'top 85%',
+                        end: 'bottom 15%',
+                        toggleActions: 'play reverse play reverse',
+                    },
                 },
-            });
+            );
         },
         { scope: containerRef, dependencies: [] },
     );
@@ -153,9 +154,60 @@ const ProjectList = () => {
                                     ))}
                                 </div>
 
+                                {previewProject.subtitle && (
+                                    <p className="text-sm font-medium text-indigo-200">
+                                        {previewProject.subtitle}
+                                    </p>
+                                )}
+
                                 <p className="section-lead max-w-none text-[0.95rem] leading-7">
                                     {previewProject.description}
                                 </p>
+
+                                {previewProject.results && (
+                                    <p className="rounded-xl border border-indigo-400/20 bg-white/5 px-3.5 py-2.5 text-xs leading-6 text-slate-200">
+                                        {previewProject.results}
+                                    </p>
+                                )}
+
+                                {(previewProject.liveUrl || previewProject.sourceCode) && (
+                                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                                        {previewProject.liveUrl && (
+                                            <a
+                                                href={previewProject.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:bg-indigo-400"
+                                            >
+                                                <ExternalLink size={14} strokeWidth={2} />
+                                                Live Demo
+                                            </a>
+                                        )}
+                                        {previewProject.sourceCode && (
+                                            <a
+                                                href={previewProject.sourceCode}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/40 bg-white/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-indigo-100 transition hover:bg-white/20"
+                                            >
+                                                <Github size={14} strokeWidth={2} />
+                                                View Code
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
+
+                                {previewProject.demoLoginNote && (
+                                    <p className="text-xs leading-5 text-slate-400">
+                                        {previewProject.demoLoginNote}{' '}
+                                        <a
+                                            href={`mailto:${GENERAL_INFO.email}`}
+                                            className="text-indigo-300 underline underline-offset-2 hover:text-indigo-200"
+                                        >
+                                            {GENERAL_INFO.email}
+                                        </a>
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </aside>

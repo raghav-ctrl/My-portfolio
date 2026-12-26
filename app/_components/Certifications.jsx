@@ -1,6 +1,7 @@
 'use client';
 import SectionTitle from '@/components/SectionTitle';
 import { MY_CERTIFICATIONS } from '@/lib/data';
+import { animateAlternatingCards } from '@/lib/scrollAnimations';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
@@ -32,29 +33,14 @@ const Certifications = () => {
 
     const { contextSafe } = useGSAP(
         () => {
-            const certItems = gsap.utils.toArray('.cert-card');
-
-            gsap.fromTo(
-                certItems,
-                {
-                    y: 40,
-                    opacity: 0,
-                    scale: 0.97,
-                },
-                {
-                    y: 0,
-                    opacity: 1,
-                    scale: 1,
-                    duration: 0.8,
-                    stagger: 0.1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: 'top 82%',
-                        toggleActions: 'play none none none',
-                    },
-                },
-            );
+            animateAlternatingCards('.cert-card', {
+                desktopX: 110,
+                mobileX: 45,
+                y: 24,
+                rotation: 3,
+                duration: 0.75,
+                scope: containerRef.current,
+            });
         },
         { scope: containerRef, dependencies: [showAll] },
     );
@@ -65,32 +51,17 @@ const Certifications = () => {
         if (nextState) {
             setShowAll(true);
             setTimeout(() => {
-                const allItems = gsap.utils.toArray('.cert-card');
-                const newItems = allItems.slice(6);
-
-                gsap.fromTo(
-                    newItems,
-                    {
-                        y: 30,
-                        opacity: 0,
-                        scale: 0.95,
-                    },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        scale: 1,
-                        duration: 0.6,
-                        stagger: 0.1,
-                        ease: 'back.out(1.7)',
-                    },
-                );
-            }, 10);
+                ScrollTrigger.refresh();
+            }, 60);
         } else {
             setShowAll(false);
             containerRef.current?.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start',
             });
+            setTimeout(() => {
+                ScrollTrigger.refresh();
+            }, 60);
         }
     });
 
@@ -166,7 +137,7 @@ const Certifications = () => {
 
                         return (
                             <div
-                                className="cert-card group relative flex flex-col justify-between rounded-[1.5rem] p-6 transition-all duration-300"
+                                className="cert-card group relative flex flex-col justify-between rounded-[1.5rem] p-6 transition-[box-shadow,border-color,background-color] duration-300"
                                 key={cert.name}
                             >
                                 <div>
