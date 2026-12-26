@@ -48,10 +48,16 @@
         @apply border-border;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
         html, body, a, button, select, input, textarea, [role="button"] {
             cursor: none !important;
         }
+    }
+
+    :is(a, button, input, textarea, select, [role="button"], [tabindex]):focus-visible {
+        outline: 2px solid hsl(var(--primary));
+        outline-offset: 3px;
+        border-radius: 6px;
     }
 
     html, body {
@@ -1477,9 +1483,30 @@
     }
 }
 
+@media (max-width: 420px) {
+    .themed-section::after {
+        inset: 6px;
+        border-radius: 24px;
+    }
+
+    .edu-timeline {
+        padding-left: 2.5rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .animate-scroll-line {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
     }
 
     .animate-scroll-line,

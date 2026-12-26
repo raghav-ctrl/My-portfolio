@@ -6,7 +6,18 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
 import Image from 'next/image';
-import { Cloud, Code2, Database, Layers3, Server, Wrench } from 'lucide-react';
+import {
+    Cloud,
+    Code2,
+    Database,
+    HardDrive,
+    Layers3,
+    Network,
+    Server,
+    Terminal,
+    Wrench,
+    Zap,
+} from 'lucide-react';
 import { useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -19,38 +30,28 @@ const CATEGORY_META = {
     tools: { icon: Wrench, label: 'Tools' },
 };
 
+const SKILL_ICON_MAP = {
+    lambda: Zap,
+    s3: HardDrive,
+    gateway: Network,
+    sql: Database,
+    python: Terminal,
+    fastapi: Zap,
+};
+
 const Skills = () => {
     const containerRef = useRef(null);
 
     useGSAP(
         () => {
             animateAlternatingCards('[data-skill-row]', {
-                desktopX: 120,
-                mobileX: 48,
-                y: 20,
-                rotation: 2.5,
-                duration: 0.75,
+                desktopX: 110,
+                mobileX: 40,
+                y: 16,
+                rotation: 2,
+                duration: 0.7,
                 scope: containerRef.current,
             });
-
-            gsap.fromTo(
-                '[data-skill-chip]',
-                { y: 14, opacity: 0, scale: 0.92 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    scale: 1,
-                    duration: 0.45,
-                    ease: 'back.out(1.4)',
-                    stagger: 0.02,
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: 'top 85%',
-                        end: 'bottom 15%',
-                        toggleActions: 'play reverse play reverse',
-                    },
-                },
-            );
         },
         { scope: containerRef, dependencies: [] },
     );
@@ -67,16 +68,14 @@ const Skills = () => {
 
                 <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <p className="section-lead">
-                        I work across interfaces, APIs, cloud, and delivery tooling,
-                        with an emphasis on polished frontend systems and scalable
-                        product architecture.
+                        I build web apps with React and serverless backends on AWS.
                     </p>
-                    <div className="glass-pill">Modern frontend + cloud-ready execution</div>
+                    <div className="glass-pill">Full-stack &amp; cloud</div>
                 </div>
 
                 {/* Compact skill rows */}
                 <div className="skill-rows-container">
-                    {entries.map(([key, value], index) => {
+                    {entries.map(([key, value]) => {
                         const meta = CATEGORY_META[key];
                         const Icon = meta.icon;
 
@@ -99,24 +98,36 @@ const Skills = () => {
 
                                 {/* Chips */}
                                 <div className="skill-row-chips">
-                                    {value.map((item) => (
-                                        <div
-                                            className="skill-chip"
-                                            data-skill-chip
-                                            key={item.name}
-                                        >
-                                            <span className="skill-chip-icon">
-                                                <Image
-                                                    src={item.icon}
-                                                    alt={item.name}
-                                                    width={24}
-                                                    height={24}
-                                                    className="max-h-6 w-auto"
-                                                />
-                                            </span>
-                                            <span className="skill-chip-name">{item.name}</span>
-                                        </div>
-                                    ))}
+                                    {value.map((item) => {
+                                        const FallbackIcon =
+                                            SKILL_ICON_MAP[item.iconKey] || Code2;
+
+                                        return (
+                                            <div
+                                                className="skill-chip"
+                                                key={item.name}
+                                            >
+                                                <span className="skill-chip-icon">
+                                                    {item.icon ? (
+                                                        <Image
+                                                            src={item.icon}
+                                                            alt={item.name}
+                                                            width={24}
+                                                            height={24}
+                                                            className="max-h-6 w-auto"
+                                                        />
+                                                    ) : (
+                                                        <FallbackIcon
+                                                            size={18}
+                                                            strokeWidth={1.8}
+                                                            aria-hidden="true"
+                                                        />
+                                                    )}
+                                                </span>
+                                                <span className="skill-chip-name">{item.name}</span>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         );

@@ -24,21 +24,27 @@ const Education = () => {
                 scope: containerRef.current,
             });
 
-            gsap.fromTo(
-                '.timeline-line-fill',
-                { scaleY: 0 },
-                {
-                    scaleY: 1,
-                    duration: 1.2,
-                    ease: 'power2.out',
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: 'top 85%',
-                        end: 'bottom 15%',
-                        toggleActions: 'play reverse play reverse',
+            const prefersReducedMotion =
+                typeof window !== 'undefined' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReducedMotion) {
+                gsap.fromTo(
+                    '.timeline-line-fill',
+                    { scaleY: 0 },
+                    {
+                        scaleY: 1,
+                        duration: 1.2,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: containerRef.current,
+                            start: 'top 85%',
+                            end: 'bottom 15%',
+                            toggleActions: 'play reverse play reverse',
+                        },
                     },
-                },
-            );
+                );
+            }
         },
         { scope: containerRef, dependencies: [] },
     );

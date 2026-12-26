@@ -3,6 +3,7 @@ import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
+import { Download } from 'lucide-react';
 import React, { useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -289,6 +290,18 @@ const Banner = () => {
                             ENGINEER
                         </span>
                     </h1>
+                </div>
+
+                {/* Resume button — accessible on desktop and mobile */}
+                <div className="absolute bottom-[190px] sm:bottom-[210px] md:bottom-24 left-1/2 -translate-x-1/2 z-[14]">
+                    <a
+                        href="/resume.pdf"
+                        download
+                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-background shadow-lg transition hover:bg-primary hover:text-primary-foreground"
+                    >
+                        <Download size={14} strokeWidth={2} aria-hidden="true" />
+                        Download resume
+                    </a>
                 </div>
 
                 {/* Scroll indicator */}

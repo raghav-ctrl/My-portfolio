@@ -45,13 +45,11 @@ const Footer = async () => {
                         <Mail size={14} strokeWidth={1.8} />
                         Contact + collaboration
                     </div>
-                    <h2 className="mt-6 font-anton text-[clamp(3rem,8vw,6rem)] uppercase leading-[0.9] tracking-[-0.04em] text-foreground">
-                        Have a project in mind?
+                    <h2 className="mt-6 font-anton text-[clamp(2.5rem,8vw,6rem)] uppercase leading-[0.9] tracking-[-0.04em] text-foreground">
+                        Get in touch
                     </h2>
                     <p className="section-lead mx-auto mt-5 text-center">
-                        The same hero-inspired visual system now carries through the
-                        final section, so reaching out feels like part of the product
-                        experience instead of an afterthought.
+                        I&apos;m looking for entry-level software and cloud roles. Send me a message.
                     </p>
                 </div>
 
@@ -63,7 +61,7 @@ const Footer = async () => {
                     <p className="section-overline">Direct email</p>
                     <a
                         href={`mailto:${GENERAL_INFO.email}`}
-                        className="font-anton text-3xl hover:underline sm:text-4xl"
+                        className="break-all font-anton text-2xl hover:underline sm:text-4xl"
                     >
                         {GENERAL_INFO.email}
                     </a>

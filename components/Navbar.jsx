@@ -1,7 +1,7 @@
 'use client';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
-import { MoveUpRight } from 'lucide-react';
+import { Download, MoveUpRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
 
@@ -75,8 +75,11 @@ const Navbar = () => {
         <>
             <div className="sticky top-0 z-[60]">
                 <button
+                    type="button"
+                    aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                    aria-expanded={isMenuOpen}
                     className={cn(
-                        'group size-12 absolute top-5 right-5 md:right-10 z-[60]',
+                        'group size-12 absolute top-5 right-5 md:right-10 z-[60] rounded-full',
                     )}
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
@@ -179,11 +182,23 @@ const Navbar = () => {
                     </div>
                 </div>
 
-                <div className="w-full max-w-[320px] px-6 sm:px-0 mx-auto">
-                    <p className="text-muted-foreground mb-4">GET IN TOUCH</p>
-                    <a href={`mailto:${GENERAL_INFO.email}`} className="break-all hover:underline">
-                        {GENERAL_INFO.email}
+                <div className="w-full max-w-[320px] px-6 sm:px-0 mx-auto space-y-5">
+                    <a
+                        href="/resume.pdf"
+                        download
+                        onClick={() => setIsMenuOpen(false)}
+                        className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-background transition hover:bg-primary hover:text-primary-foreground"
+                    >
+                        <Download size={14} strokeWidth={2} aria-hidden="true" />
+                        Download resume
                     </a>
+
+                    <div>
+                        <p className="text-muted-foreground mb-3">GET IN TOUCH</p>
+                        <a href={`mailto:${GENERAL_INFO.email}`} className="break-all hover:underline">
+                            {GENERAL_INFO.email}
+                        </a>
+                    </div>
                 </div>
             </div>
         </>

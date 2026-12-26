@@ -1,20 +1,37 @@
 'use client';
 
 import { ReactLenis, useLenis } from 'lenis/react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll({ children }) {
+    const [reducedMotion, setReducedMotion] = useState(false);
+
     useLenis(() => {
-        ScrollTrigger.update();
+        if (!reducedMotion) {
+            ScrollTrigger.update();
+        }
     });
 
     useEffect(() => {
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setReducedMotion(mediaQuery.matches);
+
+        const handleChange = (event) => setReducedMotion(event.matches);
+        mediaQuery.addEventListener('change', handleChange);
         ScrollTrigger.refresh();
+
+        return () => {
+            mediaQuery.removeEventListener('change', handleChange);
+        };
     }, []);
+
+    if (reducedMotion) {
+        return <>{children}</>;
+    }
 
     return (
         <ReactLenis

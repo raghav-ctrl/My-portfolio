@@ -4,7 +4,7 @@ import { GENERAL_INFO } from '@/lib/data';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
-import { Mail, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -18,15 +18,13 @@ const INITIAL_FORM = {
 };
 
 function buildMailtoHref(form) {
-    const subject = GENERAL_INFO.emailSubject || "Let's collaborate on a project";
+    const subject = GENERAL_INFO.emailSubject || "Let's connect";
     const bodyLines = [
-        'Hi Raghavendra Rahul,',
+        'Hi Raghavendra,',
         '',
-        form.message || GENERAL_INFO.emailBody || '',
-        '',
-        `Name: ${form.name || 'Your name'}`,
-        `Email: ${form.email || 'your@email.com'}`,
-        `Company: ${form.company || 'Not provided'}`,
+        `Name: ${form.name || ''}`,
+        `Company: ${form.company || ''}`,
+        `Message: ${form.message || ''}`,
     ];
     const params = new URLSearchParams({
         subject,
@@ -52,18 +50,27 @@ const ContactForm = () => {
 
     useGSAP(
         () => {
-            gsap.from('[data-contact-reveal]', {
-                y: 40,
-                opacity: 0,
-                duration: 0.8,
-                ease: 'power3.out',
-                stagger: 0.08,
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 84%',
-                    toggleActions: 'play none none reverse',
+            const prefersReducedMotion =
+                typeof window !== 'undefined' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) return;
+
+            gsap.fromTo(
+                '[data-contact-reveal]',
+                { y: 24 },
+                {
+                    y: 0,
+                    duration: 0.65,
+                    ease: 'power3.out',
+                    stagger: 0.06,
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: 'top 88%',
+                        end: 'bottom 12%',
+                        toggleActions: 'play reverse play reverse',
+                    },
                 },
-            });
+            );
         },
         { scope: containerRef, dependencies: [] },
     );
@@ -136,22 +143,12 @@ const ContactForm = () => {
     return (
         <div className="themed-panel p-6 text-left sm:p-8" ref={containerRef}>
             <div
-                className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+                className="mb-8 flex flex-col gap-4"
                 data-contact-reveal
             >
                 <div>
-                    <p className="section-overline">Contact portal</p>
-                    <h3 className="panel-heading mt-4">Send a message directly</h3>
-                    <p className="panel-copy mt-4 max-w-2xl">
-                        The contact experience now matches the rest of the portfolio:
-                        editorial styling on the frontend, plus a real SMTP-backed
-                        backend route behind the form.
-                    </p>
-                </div>
-
-                <div className="glass-pill">
-                    <Mail size={14} strokeWidth={1.8} />
-                    SMTP powered inbox
+                    <p className="section-overline">Contact</p>
+                    <h3 className="panel-heading mt-4">Send a message</h3>
                 </div>
             </div>
 

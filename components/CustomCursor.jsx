@@ -9,7 +9,11 @@ const CustomCursor = () => {
     const svgRef = useRef(null);
 
     useGSAP((context, contextSafe) => {
-        if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+        if (typeof window === 'undefined') return;
+        const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
+        if (window.innerWidth < 768 || prefersReducedMotion) return;
 
         const xTo = gsap.quickTo(svgRef.current, 'x', { duration: 0.15, ease: 'power2.out' });
         const yTo = gsap.quickTo(svgRef.current, 'y', { duration: 0.15, ease: 'power2.out' });

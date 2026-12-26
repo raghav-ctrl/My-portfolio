@@ -13,52 +13,44 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const ProjectDetails = ({ project }) => {
     const containerRef = useRef(null);
-    const galleryImages = project.images.length
+    const galleryImages = project.images?.length
         ? project.images
         : [project.longThumbnail || project.thumbnail].filter(Boolean);
+    const resultText = project.result || project.results;
 
     useGSAP(
         () => {
-            gsap.from('[data-project-intro]', {
-                y: 50,
-                opacity: 0,
-                duration: 0.85,
-                ease: 'power3.out',
-                stagger: 0.12,
-            });
+            const prefersReducedMotion =
+                typeof window !== 'undefined' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            if (galleryImages.length > 0) {
-                gsap.from('[data-project-media]', {
-                    y: 80,
-                    opacity: 0,
-                    scale: 0.96,
-                    duration: 1,
+            if (prefersReducedMotion) return;
+
+            gsap.fromTo(
+                '[data-project-intro]',
+                { y: 24 },
+                {
+                    y: 0,
+                    duration: 0.65,
                     ease: 'power3.out',
-                    stagger: 0.14,
-                    delay: 0.15,
-                });
-            }
-        },
-        { scope: containerRef, dependencies: [] },
-    );
+                    stagger: 0.08,
+                },
+            );
 
-    useGSAP(
-        () => {
             if (galleryImages.length > 0) {
                 gsap.utils.toArray('[data-project-media]').forEach((panel) => {
                     gsap.fromTo(
                         panel,
+                        { y: 28 },
                         {
-                            y: 40,
-                        },
-                        {
-                            y: -40,
+                            y: -28,
                             ease: 'none',
                             scrollTrigger: {
                                 trigger: panel,
                                 start: 'top bottom',
                                 end: 'bottom top',
                                 scrub: true,
+                                invalidateOnRefresh: true,
                             },
                         },
                     );
@@ -88,17 +80,17 @@ const ProjectDetails = ({ project }) => {
                     }
                 >
                     <div className={galleryImages.length > 0 ? 'xl:sticky xl:top-24 xl:h-fit' : ''}>
-                        <div className="themed-panel p-7 md:p-10">
+                        <div className="themed-panel p-5 sm:p-7 md:p-10">
                             <p className="section-overline" data-project-intro>
                                 Selected project
                             </p>
 
                             <div
-                                className="mt-4 flex items-start justify-between gap-4"
+                                className="mt-4 flex flex-wrap items-start justify-between gap-4"
                                 data-project-intro
                             >
-                                <div>
-                                    <h1 className="font-anton text-[clamp(3rem,7vw,6rem)] leading-[0.88] tracking-[-0.04em] text-foreground">
+                                <div className="min-w-0 flex-1">
+                                    <h1 className="font-anton text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.9] tracking-[-0.04em] text-foreground break-words">
                                         {project.title}
                                     </h1>
                                     {project.subtitle && (
@@ -108,36 +100,38 @@ const ProjectDetails = ({ project }) => {
                                     )}
                                 </div>
 
-                                <div className="flex gap-3">
-                                    {project.sourceCode && (
-                                        <a
-                                            href={project.sourceCode}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="View Code on GitHub"
-                                            className="group icon-badge h-12 w-12 rounded-full transition hover:bg-primary"
-                                        >
-                                            <Github
-                                                size={20}
-                                                className="transition-colors group-hover:text-white"
-                                            />
-                                        </a>
-                                    )}
-                                    {project.liveUrl && (
-                                        <a
-                                            href={project.liveUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Open Live Demo"
-                                            className="group icon-badge h-12 w-12 rounded-full transition hover:bg-primary"
-                                        >
-                                            <ExternalLink
-                                                size={20}
-                                                className="transition-colors group-hover:text-white"
-                                            />
-                                        </a>
-                                    )}
-                                </div>
+                                {(project.sourceCode || project.liveUrl) && (
+                                    <div className="flex shrink-0 gap-3">
+                                        {project.sourceCode && (
+                                            <a
+                                                href={project.sourceCode}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label="View Code on GitHub"
+                                                className="group icon-badge h-12 w-12 rounded-full transition hover:bg-primary"
+                                            >
+                                                <Github
+                                                    size={20}
+                                                    className="transition-colors group-hover:text-white"
+                                                />
+                                            </a>
+                                        )}
+                                        {project.liveUrl && (
+                                            <a
+                                                href={project.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label="Open Live Demo"
+                                                className="group icon-badge h-12 w-12 rounded-full transition hover:bg-primary"
+                                            >
+                                                <ExternalLink
+                                                    size={20}
+                                                    className="transition-colors group-hover:text-white"
+                                                />
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
                             </div>
 
                             {(project.liveUrl || project.sourceCode) && (
@@ -180,34 +174,67 @@ const ProjectDetails = ({ project }) => {
                             )}
 
                             <div className="info-grid mt-8">
-                                <div className="info-card" data-project-intro>
-                                    <p className="info-card-label">Year</p>
-                                    <div className="mt-4 flex items-center gap-3 text-muted-foreground">
-                                        <CalendarDays size={18} strokeWidth={1.8} />
-                                        <span className="info-card-value mt-0 text-[2rem]">
-                                            {project.year}
-                                        </span>
+                                {project.year && (
+                                    <div className="info-card" data-project-intro>
+                                        <p className="info-card-label">Year</p>
+                                        <div className="mt-4 flex items-center gap-3 text-muted-foreground">
+                                            <CalendarDays size={18} strokeWidth={1.8} />
+                                            <span className="info-card-value mt-0 text-[2rem]">
+                                                {project.year}
+                                            </span>
+                                        </div>
                                     </div>
-                                </div>
+                                )}
 
-                                <div className="info-card" data-project-intro>
-                                    <p className="info-card-label">Tech stack</p>
-                                    <div className="mt-4 flex items-start gap-3 text-muted-foreground">
-                                        <Layers3 size={18} strokeWidth={1.8} />
-                                        <span className="text-sm leading-7">
-                                            {project.techStack.join(', ')}
-                                        </span>
+                                {project.techStack?.length > 0 && (
+                                    <div className="info-card" data-project-intro>
+                                        <p className="info-card-label">Tech stack</p>
+                                        <div className="mt-4 flex items-start gap-3 text-muted-foreground">
+                                            <Layers3 size={18} strokeWidth={1.8} className="mt-1 shrink-0" />
+                                            <span className="text-sm leading-7">
+                                                {project.techStack.join(', ')}
+                                            </span>
+                                        </div>
                                     </div>
-                                </div>
+                                )}
                             </div>
 
                             <div className="mt-8 space-y-8">
-                                <div data-project-intro>
-                                    <p className="section-overline">Description</p>
-                                    <div className="markdown-text mt-4 text-base leading-8 text-muted-foreground">
-                                        {parse(project.description)}
+                                {project.problem && (
+                                    <div data-project-intro>
+                                        <p className="section-overline">Problem</p>
+                                        <p className="mt-4 text-base leading-8 text-muted-foreground">
+                                            {project.problem}
+                                        </p>
                                     </div>
-                                </div>
+                                )}
+
+                                {project.approach && (
+                                    <div data-project-intro>
+                                        <p className="section-overline">Approach</p>
+                                        <p className="mt-4 text-base leading-8 text-muted-foreground">
+                                            {project.approach}
+                                        </p>
+                                    </div>
+                                )}
+
+                                {resultText && (
+                                    <div data-project-intro>
+                                        <p className="section-overline">Result</p>
+                                        <p className="mt-4 text-base leading-8 text-muted-foreground">
+                                            {resultText}
+                                        </p>
+                                    </div>
+                                )}
+
+                                {!project.problem && !project.approach && project.description && (
+                                    <div data-project-intro>
+                                        <p className="section-overline">Overview</p>
+                                        <div className="markdown-text mt-4 text-base leading-8 text-muted-foreground">
+                                            {parse(project.description)}
+                                        </div>
+                                    </div>
+                                )}
 
                                 {project.role && (
                                     <div data-project-intro>
@@ -217,15 +244,6 @@ const ProjectDetails = ({ project }) => {
                                         <div className="markdown-text mt-4 text-base leading-8 text-muted-foreground">
                                             {parse(project.role)}
                                         </div>
-                                    </div>
-                                )}
-
-                                {project.results && (
-                                    <div data-project-intro>
-                                        <p className="section-overline">Results</p>
-                                        <p className="mt-4 text-base leading-8 text-muted-foreground">
-                                            {project.results}
-                                        </p>
                                     </div>
                                 )}
                             </div>
@@ -243,16 +261,18 @@ const ProjectDetails = ({ project }) => {
                                     <div className="relative aspect-[4/3]">
                                         <Image
                                             src={image}
-                                            alt={`${project.title} preview ${index + 1}`}
+                                            alt={`${project.title} screenshot ${index + 1}`}
                                             fill
+                                            sizes="(max-width: 1279px) 100vw, 50vw"
                                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
 
                                         <a
                                             href={image}
                                             target="_blank"
-                                            rel="noreferrer"
-                                            className="absolute right-4 top-4 z-10 icon-badge h-12 w-12 rounded-full bg-white/78 opacity-0 transition-all duration-300 group-hover:opacity-100"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Open ${project.title} screenshot ${index + 1} in new tab`}
+                                            className="absolute right-4 top-4 z-10 icon-badge h-11 w-11 rounded-full bg-white/85 opacity-100 transition-all duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
                                         >
                                             <ExternalLink size={18} strokeWidth={1.8} />
                                         </a>

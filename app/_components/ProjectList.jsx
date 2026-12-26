@@ -32,22 +32,27 @@ const ProjectList = () => {
                 scope: containerRef.current,
             });
 
-            gsap.fromTo(
-                '[data-project-preview]',
-                { x: 90, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.85,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: 'top 85%',
-                        end: 'bottom 15%',
-                        toggleActions: 'play reverse play reverse',
+            const prefersReducedMotion =
+                typeof window !== 'undefined' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReducedMotion) {
+                gsap.fromTo(
+                    '[data-project-preview]',
+                    { x: 70 },
+                    {
+                        x: 0,
+                        duration: 0.75,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: containerRef.current,
+                            start: 'top 88%',
+                            end: 'bottom 12%',
+                            toggleActions: 'play reverse play reverse',
+                        },
                     },
-                },
-            );
+                );
+            }
         },
         { scope: containerRef, dependencies: [] },
     );
@@ -70,14 +75,8 @@ const ProjectList = () => {
 
                 <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <p className="section-lead">
-                        Selected work across commerce, AI, IoT, and digital product
-                        experiences, presented with the same editorial energy as the
-                        hero section.
+                        Selected work across finance, AI, IoT, and web applications.
                     </p>
-                    <div className="glass-pill">
-                        <span className="hidden lg:inline">Hover a card to update the live board</span>
-                        <span className="lg:hidden">Tap a project card to view details</span>
-                    </div>
                 </div>
 
                 <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-start">
@@ -164,9 +163,9 @@ const ProjectList = () => {
                                     {previewProject.description}
                                 </p>
 
-                                {previewProject.results && (
+                                {(previewProject.result || previewProject.results) && (
                                     <p className="rounded-xl border border-indigo-400/20 bg-white/5 px-3.5 py-2.5 text-xs leading-6 text-slate-200">
-                                        {previewProject.results}
+                                        {previewProject.result || previewProject.results}
                                     </p>
                                 )}
 
